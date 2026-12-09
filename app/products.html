@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品管理 · AFS 工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/template-style.css">
+  <link rel="stylesheet" href="/products.css">
+  <script src="/products.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <div><p class="eyebrow">AFS 工作台</p><h1>产品管理</h1></div>
+    <span class="local-label">本机存储</span>
+  </div>
+  <nav id="workspace-nav" class="workspace-nav" aria-label="工作台主导航">
+    <a href="/" aria-current="page">产品管理</a>
+    <a href="/events">事件管理</a>
+  </nav>
+</header>
+<main class="layout">
+  <aside class="rail" aria-label="产品树">
+    <div class="rail-title"><h2>产品树</h2><button id="add-product" class="text-button" type="button">＋ 新建产品</button></div>
+    <label class="sr-only" for="product-search">查找产品</label>
+    <input id="product-search" type="search" placeholder="搜索产品名称或编号">
+    <div id="product-tree"></div>
+  </aside>
+  <div class="work-area">
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <section id="product-start" class="view" hidden>
+      <h2>产品与报告模板</h2>
+      <p>从左侧新建或选择产品，再为各报告类型设置 Word 模板。</p>
+    </section>
+    <section id="product" hidden aria-labelledby="product-title">
+      <div class="section-title">
+        <div><h2 id="product-title"></h2><p id="product-meta"></p></div>
+        <div class="buttons">
+          <button id="copy-word" class="text-button" type="button">复制 Word 模板提示词</button>
+        </div>
+      </div>
+      <nav class="product-tabs" aria-label="产品档案">
+        <button id="versions-tab" type="button" aria-current="page">模板版本</button>
+        <button id="archive-tab" type="button" hidden>历史导入档案</button>
+      </nav>
+      <section id="version-view" class="view product-panel">
+        <div class="view-head"><div><h2>模板与字段</h2><p id="version-help">导入 Word 以扫描占位符。</p></div>
+          <div class="buttons template-controls">
+            <label id="report-template-type">报告类型<select id="template-type"></select></label>
+            <button id="add-type" type="button">新增报告类型</button>
+            <label id="versions-label" hidden>模板版本<select id="version-list"></select></label>
+            <label class="button primary">导入 Word 模板<input id="template-file" type="file" accept=".docx"></label>
+          </div>
+        </div>
+        <div id="version-content"></div>
+      </section>
+      <section id="archive-view" class="view product-panel" hidden>
+        <div class="view-head"><div><h2>历史导入档案</h2><p id="archive-count"></p></div>
+          <label>报告期<select id="archive-period"><option value="">全部报告期</option></select></label>
+        </div>
+        <div class="table-wrap"><table class="archive-table">
+          <thead><tr><th scope="col">报告期</th><th scope="col">输入与版本</th>
+            <th scope="col">数据与 Check</th><th scope="col">档案</th></tr></thead>
+          <tbody id="archive-rows"></tbody>
+        </table></div>
+      </section>
+    </section>
+  </div>
+</main>
+<dialog id="product-dialog" aria-labelledby="new-product-title">
+  <form id="new-product-form">
+    <h2 id="new-product-title">新建产品</h2>
+    <label>Product ID<input id="new-id" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" placeholder="例如 HARBOR-DEMO"></label>
+    <label>产品名称<input id="new-name" required maxlength="120"></label>
+    <label>分组<input id="new-group" maxlength="80" placeholder="选填"></label>
+    <p id="product-error" class="message error" role="alert"></p>
+    <div class="buttons dialog-buttons">
+      <button id="cancel-product" type="button">取消</button><button class="primary" type="submit">创建产品</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="record-dialog" aria-labelledby="record-title">
+  <div class="view-head"><div><h2 id="record-title">导入明细</h2><p id="record-summary"></p></div>
+    <button id="close-record" type="button">关闭</button>
+  </div>
+  <div id="record-downloads" class="buttons"></div>
+  <section id="record-results"></section>
+</dialog>
+<dialog id="type-dialog" aria-labelledby="type-title">
+  <form id="type-form">
+    <h2 id="type-title">新增报告类型</h2>
+    <label>类型名称<input id="type-name" maxlength="40" required></label>
+    <p id="type-error" class="message error" role="alert"></p>
+    <div class="buttons dialog-buttons"><button id="cancel-type" type="button">取消</button><button class="primary" type="submit">创建类型</button></div>
+  </form>
+</dialog>
+</body>
+</html>

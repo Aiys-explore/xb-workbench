@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>报告复核与出稿 · AFS 工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/template-style.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <div><p class="eyebrow">AFS 工作台</p><h1>报告复核与出稿</h1></div>
+  <div class="context">
+    <span id="test-mark" hidden>TEST</span>
+  </div>
+</div>
+<nav id="workspace-nav" class="workspace-nav" aria-label="工作台主导航">
+  <a href="/">产品管理</a>
+  <a href="/events" aria-current="page">事件管理</a>
+  <a href="/events" id="back-to-event">返回事件</a>
+</nav></header>
+<main>
+  <p id="event-report-context" class="event-report-context"></p>
+  <section class="workflow" aria-label="出稿流程">
+    <ol class="flow-list">
+      <li id="flow-word" aria-current="step">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h2>锁定模板</h2></div>
+        <p id="template-current">选择含英文占位符的 .docx 模板。</p>
+      </li>
+      <li id="flow-fields">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h2>匹配字段</h2></div>
+        <p id="scan-current">自动扫描占位符，生成 Field ID 清单。</p>
+      </li>
+      <li id="flow-excel">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h2>事件取数</h2></div>
+        <p id="excel-current">下载取数空表，在 Excel 取数后导回。</p>
+      </li>
+      <li id="flow-preview">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h2>校验与出稿</h2></div>
+        <p id="review-current">检查导入结果与勾稽规则，再确认预览。</p>
+      </li>
+    </ol>
+    <p id="notice" class="message" role="status" aria-live="polite"></p>
+  </section>
+  <div class="overview">
+    <section class="view summary-panel" aria-labelledby="field-summary-heading">
+      <div class="summary-header"><h2 id="field-summary-heading">字段与数据</h2></div>
+      <div class="summary-counts">
+        <button type="button" class="metric" data-field-filter="all"><strong id="field-count">–</strong><span>模板字段</span></button>
+        <button type="button" class="metric" data-field-filter="matched"><strong id="matched-count">–</strong><span>导入成功</span></button>
+        <button type="button" class="metric" data-field-filter="missing"><strong id="missing-count">–</strong><span>空缺字段</span></button>
+        <button type="button" class="metric" data-field-filter="invalid"><strong id="invalid-count">–</strong><span>数据异常</span></button>
+        <button type="button" class="metric" data-field-filter="unmatched"><strong id="unmatched-count">–</strong><span>未匹配行</span></button>
+      </div>
+    </section>
+    <section class="view summary-panel" aria-labelledby="rule-summary-heading">
+      <div class="summary-header"><h2 id="rule-summary-heading">校验规则</h2></div>
+      <div class="summary-counts">
+        <button type="button" class="metric" data-rule-filter="all"><strong id="rule-count">–</strong><span>规则总数</span></button>
+        <button type="button" class="metric" data-rule-filter="PASS"><strong id="pass-count">–</strong><span>已通过</span></button>
+        <button type="button" class="metric" data-rule-filter="BLOCK"><strong id="block-count">–</strong><span>拦截</span></button>
+        <button type="button" class="metric" data-rule-filter="WARN"><strong id="warn-count">–</strong><span>提示</span></button>
+        <button type="button" class="metric" data-rule-filter="SKIP"><strong id="skip-count">–</strong><span>不适用</span></button>
+      </div>
+    </section>
+  </div>
+  <nav aria-label="工作区">
+    <button type="button" data-tab="fields" aria-current="page">字段与数据</button>
+    <button type="button" data-tab="rules">校验规则</button>
+    <button type="button" data-tab="preview">预览与导出</button>
+  </nav>
+  <section class="view" id="fields">
+    <div class="view-head">
+      <div><h2 tabindex="-1">字段与数据</h2><p id="fields-help">导入 Word 后显示扫描出的字段。</p></div>
+    </div>
+    <div class="filters">
+      <label class="search">搜索<input id="field-search" type="search" placeholder="Field ID, field name or section"></label>
+      <label>状态<select id="field-status"><option value="all">全部字段</option><option value="matched">导入成功</option><option value="missing">空缺字段</option><option value="invalid">数据异常</option><option value="unmatched">未匹配行</option></select></label>
+    </div>
+    <div class="table-wrap" tabindex="0">
+      <table class="field-table"><thead><tr>
+        <th scope="col">Field ID &amp; Name</th><th scope="col">Period</th><th scope="col">Data Type</th>
+        <th scope="col">Decimals</th><th scope="col">Required</th><th scope="col">Excel Value</th>
+        <th scope="col">Source &amp; Result</th>
+      </tr></thead><tbody id="fields-body"></tbody></table>
+    </div>
+    <div class="table-foot"><span id="field-position"></span><div class="buttons">
+      <button id="previous-fields" type="button">上一页</button><button id="next-fields" type="button">下一页</button>
+    </div></div>
+  </section>
+  <section class="view" id="rules" hidden>
+    <div class="view-head"><div><h2 tabindex="-1">校验规则</h2></div>
+    </div>
+    <div class="filters">
+      <label>状态<select id="rule-status"><option value="all">全部规则</option><option value="PASS">已通过</option><option value="BLOCK">拦截</option><option value="WARN">提示</option><option value="SKIP">不适用</option></select></label>
+    </div>
+    <div class="table-wrap" tabindex="0">
+      <table class="rules-table"><thead><tr>
+        <th scope="col">Rule</th><th scope="col">Condition</th><th scope="col">Validation</th>
+        <th scope="col">Tolerance</th><th scope="col">Severity</th><th scope="col">Result</th>
+      </tr></thead><tbody id="rules-body"></tbody></table>
+    </div>
+  </section>
+  <section class="view" id="preview" hidden>
+    <div class="view-head"><div><h2 tabindex="-1">报告预览</h2><p id="preview-help">导入 Excel 后可以预览报告章节。</p></div>
+      <div class="buttons">
+        <button id="show-docx" type="button" hidden>返回章节</button>
+        <button id="show-layout" type="button" disabled>查看精排 PDF</button>
+        <button id="download" type="button" disabled>下载 Word</button>
+        <button id="download-pdf" type="button" disabled>下载 PDF</button>
+      </div>
+    </div>
+    <p id="preview-feedback" class="message" role="status"></p>
+    <div id="draft-banner" class="draft-banner" hidden>
+      <div role="status"><strong id="draft-status"></strong><p id="draft-version"></p></div>
+      <button id="rerun-draft" type="button">重跑 Check</button>
+    </div>
+    <details id="draft-check" class="draft-details" hidden>
+      <summary>Check 问题明细</summary>
+      <ul id="draft-check-list"></ul>
+      <form id="draft-accept" hidden>
+        <label>未校验项确认原因<input id="draft-accept-reason" maxlength="1000" required></label>
+        <button type="submit">确认本版未校验项</button>
+      </form>
+    </details>
+    <section id="draft-tools" class="draft-tools" aria-label="草稿操作" hidden>
+        <details class="draft-details" id="draft-excel-panel" hidden>
+          <summary>更新取数</summary>
+          <p id="draft-pending" class="draft-muted"></p>
+          <p id="draft-apply-label" class="draft-muted" hidden>可在正文逐章更新。</p>
+          <button id="start-new-draft" type="button">用新 Excel 开始另一份报告</button>
+        </details>
+        <details class="draft-details" id="shared-drive-panel">
+          <summary>Shared Drive 与 Word 编辑</summary>
+          <p id="shared-drive-configured" class="draft-muted"></p>
+          <button type="button" id="edit-shared-drive">Shared Drive 设置</button>
+          <a id="shared-drive-web" class="button" target="_blank" rel="noopener noreferrer" hidden>打开共享目录</a>
+          <button id="send-shared-draft" type="button">存到 Shared Drive</button>
+          <p id="shared-draft-file" class="draft-muted" hidden></p>
+          <form id="read-shared-form" hidden>
+            <label>调整原因<input id="read-shared-reason" maxlength="1000" required></label>
+            <button type="submit">读回 Shared Drive 的 Word</button>
+          </form>
+          <button id="download-edit-copy" type="button">下载供 Word 编辑的副本</button>
+          <form id="import-edited-form">
+            <label>选择编辑后的 Word<input id="import-edited-word" type="file" accept=".docx" required></label>
+            <label>调整原因<input id="import-edited-reason" maxlength="1000" required></label>
+            <button type="submit">导入已编辑 Word</button>
+          </form>
+        </details>
+        <details class="draft-details">
+          <summary>版本与调整记录</summary>
+          <button type="button" id="show-saved-drafts">已保存草稿</button>
+          <ol id="draft-history"></ol>
+        </details>
+        <p id="draft-error" class="message error" role="alert"></p>
+    </section>
+    <div class="preview-area">
+      <p id="preview-empty">正在准备章节预览。</p>
+      <div id="report-reader" class="report-reader" hidden>
+        <nav class="report-toc" aria-labelledby="report-toc-title">
+          <h3 id="report-toc-title">章节目录</h3>
+          <ol id="report-directory"></ol>
+          <button id="report-top" type="button">回到预览顶部</button>
+        </nav>
+        <div class="report-content">
+          <p id="report-edit-help" class="draft-muted" hidden>点击报告中的金额或文字，直接修改并保存。</p>
+          <p id="report-status" class="report-status" role="status" aria-live="polite"></p>
+          <div id="report-blocks" aria-label="报告内容"></div>
+        </div>
+      </div>
+      <iframe id="pdf-frame" title="同一候选 Word 的精排 PDF" hidden></iframe>
+    </div>
+  </section>
+</main>
+<template id="inline-edit-template">
+  <form class="report-inline-edit" id="draft-edit" aria-label="编辑草稿">
+    <label for="draft-value" id="draft-value-label">草稿内容</label>
+    <textarea id="draft-value" rows="3" maxlength="20000"></textarea>
+    <p id="draft-value-hint" class="draft-muted"></p>
+    <div class="buttons">
+      <button type="submit" class="primary">保存修改</button>
+      <button type="button" id="cancel-inline-edit">取消</button>
+    </div>
+    <details class="inline-reason">
+      <summary>添加调整原因</summary>
+      <label>调整原因（选填）<input id="draft-reason" maxlength="1000"></label>
+    </details>
+    <p id="inline-edit-error" class="message error" role="alert"></p>
+  </form>
+</template>
+<dialog id="saved-drafts-dialog" aria-labelledby="saved-drafts-title">
+  <div class="draft-head"><h2 id="saved-drafts-title">已保存草稿</h2><button id="close-saved-drafts" type="button">关闭</button></div>
+  <div id="saved-drafts-list"></div>
+</dialog>
+<dialog id="shared-drive-dialog" aria-labelledby="shared-drive-title">
+  <form id="shared-drive-form">
+    <h2 id="shared-drive-title">Shared Drive 设置</h2>
+    <label>同步目录或共享路径<input id="shared-drive-path" placeholder="例如 S:\AFS\Drafts" autocomplete="off"></label>
+    <label>共享目录网页版地址（可选）<input id="shared-drive-web-url" type="url" placeholder="https://"></label>
+    <p class="draft-muted">使用已有同步文件夹、映射盘符或 Windows 网络共享目录。保存空路径可清除设置。</p>
+    <p id="shared-drive-error" class="message error" role="alert"></p>
+    <div class="buttons dialog-buttons">
+      <button id="cancel-shared-drive" type="button">取消</button>
+      <button type="submit" class="primary">保存 Shared Drive 设置</button>
+    </div>
+  </form>
+</dialog>
+<script src="/report-preview.js" defer></script>
+<script src="/template-ui.js" defer></script>
+<script src="/draft-ui.js" defer></script>
+</body>
+</html>

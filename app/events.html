@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>事件管理 · AFS 工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/template-style.css">
+  <link rel="stylesheet" href="/events.css">
+  <script src="/events.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <div><p class="eyebrow">AFS 工作台</p><h1>事件管理</h1></div>
+</div>
+<nav class="workspace-nav" aria-label="工作台主导航">
+  <a href="/">产品管理</a>
+  <a href="/events" aria-current="page">事件管理</a>
+</nav></header>
+<main class="event-page">
+  <p class="message" id="event-message" aria-live="polite"></p>
+  <section id="event-list" class="view" hidden>
+    <div class="view-head">
+      <h2>报告事件</h2>
+      <button type="button" class="primary" id="new-event">新建事件</button>
+    </div>
+    <div class="filters">
+      <label>查找事件<input id="find-event" type="search" placeholder="名称、类型或期间"></label>
+      <label>范围<select id="event-status"><option value="active">待办</option><option value="archived">已归档</option><option value="all">全部</option></select></label>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>事件</th><th>报告类型</th><th>报告期</th><th>产品数</th><th>状态</th></tr></thead>
+      <tbody id="events-body"></tbody>
+    </table></div>
+  </section>
+  <section id="event-detail" hidden>
+    <div class="event-heading">
+      <div><h2 id="event-title"></h2><p id="event-period"></p></div>
+      <button type="button" id="archive-event"></button>
+    </div>
+    <div class="view event-tools" id="event-import">
+      <h3>Excel 取数</h3>
+      <div class="buttons">
+        <label class="button">选择 Excel<input id="event-files" type="file" accept=".xlsx" multiple></label>
+        <button type="button" class="primary" id="import-event" disabled>导入并运行 Check</button>
+        <button type="button" class="text-button" id="copy-input-prompt">复制取数提示词</button>
+      </div>
+      <p id="selected-event-files"></p>
+      <ul id="event-import-results" aria-live="polite"></ul>
+    </div>
+    <section class="view">
+      <div class="view-head">
+        <div><h2>产品进度与导出</h2><p id="event-progress"></p></div>
+        <button type="button" class="primary" id="export-event" disabled>打包所选 Word</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th><input type="checkbox" id="select-ready" aria-label="选择所有可导出产品"></th>
+          <th>产品</th><th>锁定模板</th><th>数据与 Check</th><th>取数</th><th>人工预览与出稿</th></tr></thead>
+        <tbody id="event-products"></tbody>
+      </table></div>
+    </section>
+  </section>
+</main>
+<dialog id="event-dialog" aria-labelledby="event-dialog-title">
+  <form id="event-form">
+    <h2 id="event-dialog-title">新建事件</h2>
+    <label>事件名称<input id="event-name" maxlength="120" placeholder="例如 2026 年报" required></label>
+    <label>报告类型<select id="event-type" required></select></label>
+    <div class="event-dates">
+      <label>开始日期<input type="date" id="event-start" required></label>
+      <label>结束日期<input type="date" id="event-end" required></label>
+    </div>
+    <fieldset><legend>选择产品</legend><p>创建后名单锁定。待配置模板的产品可一起加入。</p><div id="event-pick-products"></div></fieldset>
+    <p id="event-form-error" class="message error" role="alert"></p>
+    <div class="buttons"><button type="button" id="cancel-event">取消</button><button type="submit" class="primary">创建事件</button></div>
+  </form>
+</dialog>
+</body>
+</html>

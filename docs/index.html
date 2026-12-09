@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aiys Explore · 本地办公工具</title><meta name="description" content="基金运营的三个 Windows 本地工具。查看审计出稿、文档分发和凭证生成的真实界面。">
+<style>:root{color-scheme:dark;--paper:#13161c;--night:#111318;--ink:#f9f4e8;--quiet:#bdc3cb;--rule:#3e454e;--focus:#ff9b63;--sans:Arial,"Microsoft YaHei UI","PingFang SC",sans-serif;--condensed:"Bahnschrift SemiCondensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:105px}body{margin:0;background:var(--night);font:16px/1.6 var(--sans);color:var(--ink)}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:5px}button{font:inherit;cursor:pointer}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%}.wrap{width:min(1400px,calc(100% - 100px));margin:auto}.site-header{border-bottom:1px solid var(--rule);background:#111318f2;position:sticky;top:0;z-index:5}.header-inner{display:flex;height:66px;align-items:center;justify-content:space-between;gap:24px}.logo{display:flex;align-items:center;gap:12px;font:700 20px var(--condensed);letter-spacing:.04em;white-space:nowrap}.logo::before{content:"";width:18px;height:18px;display:block;background:conic-gradient(from 45deg,#ff723c 0 33%,#dfb9ff 0 66%,#92f2c3 0);transform:rotate(45deg);border-radius:2px}nav{display:flex;align-items:center;gap:24px;color:var(--quiet);white-space:nowrap;font-size:14px}.header-link{border:1px solid #535963;padding:7px 13px;border-radius:4px;color:var(--ink)}
+.hero{min-height:665px;overflow:hidden;display:grid;align-items:center;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 83% 51%,#45413b 0,#24262a 35%,#111318 70%)}.hero-inner{display:grid;grid-template-columns:1fr .98fr;align-items:center;min-height:665px;position:relative}.hero-copy{z-index:2;padding:54px 0 68px}.hero h1{font-size:clamp(58px,7.3vw,116px);font-weight:850;letter-spacing:-.075em;line-height:1.07;white-space:nowrap}.hero h1 span{display:block;color:#ff8d55}.hero p{margin-top:25px;color:#d4d5d5;font-size:clamp(16px,1.4vw,20px);max-width:510px}.jump{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px}.jump a{display:flex;align-items:center;gap:8px;background:#171a1f;border:1px solid #53565a;border-radius:4px;padding:11px 14px;font-size:13px}.dot{background:var(--tone);width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.stack{position:relative;align-self:stretch;display:grid;place-items:center;isolation:isolate;transform:translateX(22px)}.stack::before{content:"";position:absolute;inset:12% -24% 8% -14%;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 37px,#cbd7db18 38px 39px),repeating-linear-gradient(90deg,transparent 0 37px,#cbd7db18 38px 39px);transform:perspective(760px) rotateX(21deg) rotateZ(-17deg);mask-image:radial-gradient(ellipse at center,black 0,transparent 70%)}.plane{position:absolute;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);width:min(510px,83%);filter:drop-shadow(0 16px 20px #0008);background:var(--tone);padding:2px;transform:perspective(850px) rotateY(-14deg) rotateX(8deg) rotateZ(var(--rot));box-shadow:0 20px 40px #0008;transition:transform .35s ease}.plane:hover{z-index:4;transform:perspective(850px) rotateY(-5deg) rotateX(2deg) translateX(-14px)}.plane:nth-child(1){--rot:-9deg;top:12%;left:4%}.plane:nth-child(2){--rot:5deg;top:32%;left:21%}.plane:nth-child(3){--rot:-6deg;top:54%;left:7%}.plane-label{background:var(--tone);color:#13131a;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;font:700 15px/1.5 var(--condensed)}.plane img{aspect-ratio:2.45;object-fit:cover;object-position:top;background:#eee}
+.boundary{padding:85px 0 80px;border-bottom:1px solid var(--rule);background:#15181d}.rule-title{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:26px}.rule-title h2{font-size:clamp(30px,4.2vw,57px);font-weight:820;letter-spacing:-.055em;line-height:1.1}.rule-title p{color:var(--quiet);max-width:51ch}.modes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.modes button,.tabs button{border:1px solid #515960;background:transparent;color:var(--quiet);border-radius:3px;padding:8px 14px}.modes button[aria-pressed=true]{border-color:#ffe1ca;background:#ffe1ca;color:#211d1a;font-weight:700}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:#101216}.board article{padding:22px 24px;min-height:145px;border-top:3px solid var(--tone)}.board article+article{border-left:1px solid var(--rule)}.board h3{font:700 22px var(--condensed);margin-bottom:9px}.board p{color:#d4d6da}.projects article.product{padding:90px 0;border-bottom:1px solid var(--rule)}.project-top{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:start;gap:25px;margin-bottom:31px}.stamp{font:760 28px/1 var(--condensed);letter-spacing:-.02em;color:var(--tone);border-left:3px solid;padding:4px 0 8px 15px}.stamp small{display:block;font:14px var(--sans);margin-top:9px;color:#ced2d7}.project-top h2{font-size:clamp(30px,3.5vw,53px);font-weight:820;letter-spacing:-.052em;line-height:1.13}.project-top p{margin-top:9px;color:var(--quiet)}.repo{align-self:start;display:flex;justify-content:center;gap:6px;min-width:146px;border:1px solid var(--tone);color:var(--tone);padding:9px 13px;border-radius:4px;white-space:nowrap;font-size:14px}.cascade{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0 0 25px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.cascade section{padding:17px 20px 18px 0}.cascade section+section{padding-left:20px;border-left:1px solid var(--rule)}.cascade h3{color:var(--tone);font-size:16px;margin-bottom:5px}.cascade p{font-size:14px;color:#d4d5d7}.viewer{background:#f7f3e9;color:#221f1d;border:1px solid var(--rule);border-radius:7px;overflow:hidden}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid #b7ad9d}.tabs button{border:none;border-radius:0;color:#514d49;text-align:left;white-space:nowrap;padding:12px 15px;overflow:hidden;text-overflow:ellipsis}.tabs button+button{border-left:1px solid #b7ad9d}.tabs button[aria-selected=true]{background:var(--tone);color:#171a1a;font-weight:720}.tabs *.num{font:700 14px var(--condensed);margin-right:8px}.screen{display:grid;grid-template-columns:minmax(0,3.25fr) minmax(230px,1fr);align-items:stretch}.screen a{display:block;background:#e0dbce;padding:8px;align-self:center}.screen img{aspect-ratio:1.58;object-fit:contain;background:#f7f3e9}.screen figcaption{padding:30px 22px;border-left:1px solid #bbb4a8;display:flex;flex-direction:column;justify-content:center}.screen figcaption h3{font-size:24px;margin-bottom:12px}.screen figcaption small{margin-top:13px;color:#625d55}.foot .wrap{padding:26px 0;display:flex;justify-content:space-between;gap:20px;color:var(--quiet);font-size:14px}
+@media(max-width:1000px){.wrap{width:calc(100% - 56px)}.hero-inner,.hero{min-height:585px}.hero h1{font-size:clamp(52px,8.5vw,88px)}.project-top{grid-template-columns:135px minmax(0,1fr) auto;gap:17px}.stamp{font-size:24px}.screen{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.site-header{position:relative}.header-inner{height:auto;min-height:58px;align-items:start;flex-wrap:wrap;row-gap:10px;padding:13px 0}nav{overflow:auto;width:100%;gap:18px;padding-bottom:4px}.header-link{padding:0;border:0}.hero-inner{display:block;min-height:0}.hero-copy{padding:48px 0 2px}.hero h1{font-size:clamp(50px,11vw,80px);white-space:normal;letter-spacing:-.07em}.hero p{margin-top:16px}.jump{margin-top:20px}.jump a{padding:8px 10px}.stack{height:clamp(270px,63vw,510px);transform:none}.plane{width:74%}.boundary,.projects article.product{padding:54px 0}.rule-title,.project-top{display:block}.rule-title p{margin-top:11px}.project-top h2{margin-top:14px}.repo{display:inline-flex;margin-top:15px;min-width:auto}.board,.cascade{grid-template-columns:1fr}.board article{min-height:0;padding:14px 16px}.board article+article{border-left:0}.cascade section+section{border-left:0;border-top:1px solid var(--rule);padding-left:0}.screen{grid-template-columns:1fr}.screen figcaption{border-left:0;border-top:1px solid #bbb4a8;padding:18px}.tabs button{text-align:center;padding:10px 4px;font-size:12px}.tabs *.num{display:none}.foot .wrap{display:block}.foot a{display:block;margin-top:9px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<header class="site-header"><div class="wrap header-inner"><a class="logo" href="#top">Aiys Explore</a><nav aria-label="项目导航"><a href="#xb">XB Workbench</a><a href="#mail">Doc Mailer</a><a href="#je">JE Engine</a><a class="header-link" href="#running">运行条件</a></nav></div></header>
+<main id="top"><section class="hero" aria-labelledby="hero-title"><div class="wrap hero-inner">
+ <div class="hero-copy"><h1 id="hero-title">三个本地工作台<span>贯通基金运营</span></h1>
+ <p>从底稿到财报，从附件到 Outlook 草稿，从流水到凭证。每个工具都把关键核对留在操作界面里。</p>
+ <div class="jump"><a href="#xb" style="--tone:#ff723c"><i class="dot" aria-hidden="true"></i>XB Workbench</a><a href="#mail" style="--tone:#dfb9ff"><i class="dot" aria-hidden="true"></i>Doc Mailer</a><a href="#je" style="--tone:#92f2c3"><i class="dot" aria-hidden="true"></i>JE Engine</a></div></div>
+ <div class="stack" aria-label="三个工作台的实际界面"><a class="plane" href="#xb" style="--tone:#ff723c"><span class="plane-label">XB Workbench <span>审计出稿 ↘</span></span><img alt="" src="media/xb/report.png" fetchpriority="high"></a><a class="plane" href="#mail" style="--tone:#dfb9ff"><span class="plane-label">Doc Mailer <span>文档分发 ↘</span></span><img alt="" src="media/mail/review.png" fetchpriority="high"></a><a class="plane" href="#je" style="--tone:#92f2c3"><span class="plane-label">JE Engine <span>会计凭证 ↘</span></span><img alt="" src="media/je/journal.png" fetchpriority="high"></a></div>
+</div></section>
+<section class="boundary" id="running"><div class="wrap">
+ <div class="rule-title"><h2>离线与普通账户</h2><p>便携 ZIP 下载一次，可拷贝到另一台 Windows 电脑。解压到当前用户可写入的文件夹后启动。</p></div>
+ <div class="modes" aria-label="运行条件"><button data-mode="offline" aria-pressed="true">断网还能做什么</button><button data-mode="standard" aria-pressed="false">普通账户怎么用</button><button data-mode="external" aria-pressed="false">哪些功能依赖 Office 或网络</button></div>
+ <div class="board" aria-live="polite"><article data-tool="xb" style="--tone:#ff723c"><h3>XB Workbench</h3><p>模板扫描、Excel 导入、校验、章节编辑、Word 导出</p></article><article data-tool="mail" style="--tone:#dfb9ff"><h3>Doc Mailer</h3><p>收件人维护、邮件模板预生成、现成 PDF 的水印和加密</p></article><article data-tool="je" style="--tone:#92f2c3"><h3>JE Engine</h3><p>流水导入、分类、制证、对账与 Excel 导出</p></article></div>
+</div></section>
+<div class="wrap projects">
+<article class="product" id="xb" style="--tone:#ff723c">
+ <header class="project-top">
+  <div class="stamp">XB Workbench<small>审计出稿</small></div>
+  <div><h2>把 Excel 底稿变成 Word 报告</h2><p>Word 模板 + Excel 底稿 → Word / 精排 PDF</p></div>
+  <a class="repo" href="https://github.com/Aiys-explore/xb-workbench">GitHub 仓库 ↗</a>
+ </header>
+ <div class="cascade"><section><h3>模板随事件锁定</h3><p>每个产品可按年报、季报等类型配置自己的 Word 模板。事件沿用创建时的字段和规则。</p></section><section><h3>底稿可追溯</h3><p>工作簿保留原有工作表，input_data 按 Field ID 取数，Source 可指向底稿。</p></section><section><h3>差异在出稿前显现</h3><p>支持表内合计、主表与附注、跨期勾稽、条件必填与阻断。编辑草稿后可重跑 Check。</p></section></div>
+ <div class="viewer" data-product="xb">
+  <div class="tabs" role="tablist" aria-label="XB Workbench 操作界面"><button type="button" role="tab" id="tab-xb-0" aria-controls="panel-xb" aria-selected="true" tabindex="0"><span class="num">01</span>配置模板</button><button type="button" role="tab" id="tab-xb-1" aria-controls="panel-xb" aria-selected="false" tabindex="-1"><span class="num">02</span>事件取数</button><button type="button" role="tab" id="tab-xb-2" aria-controls="panel-xb" aria-selected="false" tabindex="-1"><span class="num">03</span>检查结果</button><button type="button" role="tab" id="tab-xb-3" aria-controls="panel-xb" aria-selected="false" tabindex="-1"><span class="num">04</span>审阅与出稿</button></div>
+  <figure class="screen" id="panel-xb" role="tabpanel" aria-labelledby="tab-xb-0">
+   <a href="media/xb/template.png" target="_blank" rel="noopener" aria-label="查看配置模板原图">
+    <img src="media/xb/template.png" alt="XB Workbench · 配置模板实际界面" loading="lazy" decoding="async"></a>
+   <figcaption><h3>配置模板</h3><p>选产品和报告类型，导入带英文占位符的 Word。展开字段清单核对 Field ID，配置显示和勾稽后启用。</p><small>点击截图查看原图。界面数据均为虚构示例。</small></figcaption>
+  </figure>
+ </div>
+</article>
+<article class="product" id="mail" style="--tone:#dfb9ff">
+ <header class="project-top">
+  <div class="stamp">Doc Mailer<small>文档分发</small></div>
+  <div><h2>一批文件，逐封准备</h2><p>收件人表 + Word / PDF 等源文件 → 专属附件 / Outlook 草稿</p></div>
+  <a class="repo" href="https://github.com/Aiys-explore/doc-mailer">GitHub 仓库 ↗</a>
+ </header>
+ <div class="cascade"><section><h3>按人生成专属 PDF</h3><p>每位收件人使用自己的水印和口令。可配置水印字号、角度和排布。现成 PDF 可直接加水印并加密。</p></section><section><h3>入口由任务决定</h3><p>Word 合并、PDF、其他文件转 PDF，以及从 Excel 对应已存在的附件，都能编排进同一事件。</p></section><section><h3>逐封核对，人工发送</h3><p>模板预生成后，可逐封核对收件人、主题、正文和附件，再保存 Outlook 草稿。</p></section></div>
+ <div class="viewer" data-product="mail">
+  <div class="tabs" role="tablist" aria-label="Doc Mailer 操作界面"><button type="button" role="tab" id="tab-mail-0" aria-controls="panel-mail" aria-selected="true" tabindex="0"><span class="num">01</span>收件人</button><button type="button" role="tab" id="tab-mail-1" aria-controls="panel-mail" aria-selected="false" tabindex="-1"><span class="num">02</span>文档流水线</button><button type="button" role="tab" id="tab-mail-2" aria-controls="panel-mail" aria-selected="false" tabindex="-1"><span class="num">03</span>邮件模板</button><button type="button" role="tab" id="tab-mail-3" aria-controls="panel-mail" aria-selected="false" tabindex="-1"><span class="num">04</span>草稿总览</button></div>
+  <figure class="screen" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail-0">
+   <a href="media/mail/recipients.png" target="_blank" rel="noopener" aria-label="查看收件人原图">
+    <img src="media/mail/recipients.png" alt="Doc Mailer · 收件人实际界面" loading="lazy" decoding="async"></a>
+   <figcaption><h3>收件人</h3><p>从 Excel 或 CSV 加载名单。确认电子邮箱、业务字段和各自的口令配置。处理前可逐行修正。</p><small>点击截图查看原图。界面数据均为虚构示例。</small></figcaption>
+  </figure>
+ </div>
+</article>
+<article class="product" id="je" style="--tone:#92f2c3">
+ <header class="project-top">
+  <div class="stamp">JE Engine<small>会计凭证</small></div>
+  <div><h2>从流水追到借贷分录</h2><p>流水 Excel + 科目及制证规则 → 凭证 / JE、TB、SOI Excel</p></div>
+  <a class="repo" href="https://github.com/Aiys-explore/je-engine-public">GitHub 仓库 ↗</a>
+ </header>
+ <div class="cascade"><section><h3>一个入口核对导入范围</h3><p>按账套或统一文件分流，预览导入结果并确认。将异常分类、配对或缺科目问题留给人工处理。</p></section><section><h3>凭证借贷和核对有落点</h3><p>从业务流水到银行或投资凭证，按主体、币种与期间核对，必要时查看规则与来源。</p></section><section><h3>从同一账套输出报表</h3><p>支持 JE、TB 和 SOI 等 Excel 输出。已验证候选提供多主体 JE/TB 的统一期间合并导出。</p></section></div>
+ <div class="viewer" data-product="je">
+  <div class="tabs" role="tablist" aria-label="JE Engine 操作界面"><button type="button" role="tab" id="tab-je-0" aria-controls="panel-je" aria-selected="true" tabindex="0"><span class="num">01</span>导入工作台</button><button type="button" role="tab" id="tab-je-1" aria-controls="panel-je" aria-selected="false" tabindex="-1"><span class="num">02</span>资金流水</button><button type="button" role="tab" id="tab-je-2" aria-controls="panel-je" aria-selected="false" tabindex="-1"><span class="num">03</span>凭证分录</button><button type="button" role="tab" id="tab-je-3" aria-controls="panel-je" aria-selected="false" tabindex="-1"><span class="num">04</span>试算与导出</button></div>
+  <figure class="screen" id="panel-je" role="tabpanel" aria-labelledby="tab-je-0">
+   <a href="media/je/import.png" target="_blank" rel="noopener" aria-label="查看导入工作台原图">
+    <img src="media/je/import.png" alt="JE Engine · 导入工作台实际界面" loading="lazy" decoding="async"></a>
+   <figcaption><h3>导入工作台</h3><p>先选读取方式和账套。下载模板或指定文件，核对预览里的主体和期间后保存。</p><small>点击截图查看原图。界面数据均为虚构示例。</small></figcaption>
+  </figure>
+ </div>
+</article></div></main>
+<footer class="foot"><div class="wrap">Aiys Explore · 实际界面与虚构演示数据 <a href="https://github.com/Aiys-explore/">GitHub 主页 ↗</a></div></footer>
+<script>
+const data={"xb": [["template", "配置模板", "选产品和报告类型，导入带英文占位符的 Word。展开字段清单核对 Field ID，配置显示和勾稽后启用。"], ["import", "事件取数", "事件锁定报告期和产品范围。从该事件下载空表，在 input_data 填写 Value 与 Source，再选择 Excel 并运行 Check。"], ["checks", "检查结果", "从字段卡片定位遗漏，从规则卡片下钻看左右操作数、差额和拦截原因。虚构样例出现 12 个匹配字段与 6 条通过规则。"], ["report", "审阅与出稿", "左侧章节目录支持直接跳到主表或附注。点击数字或段落即可修改和保存，通过 Check 后下载 Word，精排 PDF 由桌面 Word 渲染。"]], "mail": [["recipients", "收件人", "从 Excel 或 CSV 加载名单。确认电子邮箱、业务字段和各自的口令配置。处理前可逐行修正。"], ["pipeline", "文档流水线", "选来源类型、文件与水印参数。多个文件条目可以单独设置并按收件人关联。"], ["compose", "邮件模板", "编辑主题和带格式的正文。插入本事件的名称、报告期等字段，再按模板预生成。"], ["review", "草稿总览", "从左侧邮件列表选一封，在右侧核对正文与附件。保存单封改动后再生成 Outlook 草稿。这里展示虚构地址。"]], "je": [["import", "导入工作台", "先选读取方式和账套。下载模板或指定文件，核对预览里的主体和期间后保存。"], ["cash", "资金流水", "按主体、日期、状态和业务类型筛选。对未完成预处理的项逐笔核实，有多笔时可批量确认。"], ["journal", "凭证分录", "按主体、日期与银行或投资类别定位凭证。查看借贷、科目、币种和金额，确认后导出筛选结果。"], ["reports", "试算与导出", "选择多个主体和同一会计期间，生成全科目 TB。需要时可添加期初 TB 文件，再下载 Excel。"]]}, limits={"xb": ["模板扫描、Excel 导入、校验、章节编辑、Word 导出", "精排 PDF 需要已安装的桌面 Word。Copilot、云盘同步与获取更新需要各自的网络或账户。"], "mail": ["收件人维护、邮件模板预生成、现成 PDF 的水印和加密", "Outlook 草稿需要支持 COM 的经典桌面 Outlook 和已配置账户。草稿同步和实际发送取决于邮箱联网。Word 合并及 Office 转 PDF 需要相应桌面应用。"], "je": ["流水导入、分类、制证、对账与 Excel 导出", "便携版自带 Python 与所需的本地运行组件，浏览器访问本机地址。下载更新或使用网络共享路径需要网络。"]};
+function choose(view,index,focus=false){
+ const tabs=[...view.querySelectorAll('[role=tab]')];
+ const [stem,title,text]=data[view.dataset.product][index];
+ const panel=view.querySelector('[role=tabpanel]');
+ const filename='media/'+view.dataset.product+'/'+stem+'.png';
+ const anchor=panel.querySelector('a');
+ anchor.href=filename;
+ anchor.setAttribute('aria-label','查看'+title+'原图');
+ panel.querySelector('img').src=filename;
+ panel.querySelector('img').alt=title+'实际界面';
+ panel.querySelector('h3').textContent=title;
+ panel.querySelector('figcaption p').textContent=text;
+ panel.setAttribute('aria-labelledby',tabs[index].id);
+ tabs.forEach((tab,i)=>{
+  tab.setAttribute('aria-selected',String(index===i));
+  tab.tabIndex=index===i?0:-1;
+ });
+ if(focus) tabs[index].focus();
+}
+for(const view of document.querySelectorAll('[data-product]')){
+ const tabs=[...view.querySelectorAll('[role=tab]')];
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>choose(view,index));
+  tab.addEventListener('keydown',event=>{
+   const next={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+   if(next===undefined)return;
+   event.preventDefault();
+   choose(view,next,true);
+  });
+ });
+}
+const modes=[...document.querySelectorAll('[data-mode]')];
+const standard={
+ xb:'解压到可写目录，用普通 Windows 账户启动内置 Python，浏览器访问本机地址。',
+ mail:'解压到可写目录，用普通 Windows 账户启动便携版。Outlook 草稿沿用当前用户的 Outlook 配置。',
+ je:'解压到可写目录，双击启动。应用内的「系统管理员」是账套角色，使用当前 Windows 账户运行。'
+};
+for(const [index,mode] of modes.entries()){
+ mode.addEventListener('click',()=>{
+  modes.forEach(button=>button.setAttribute('aria-pressed',String(button===mode)));
+  for(const item of document.querySelectorAll('[data-tool]')){
+   const id=item.dataset.tool;
+   item.querySelector('p').textContent=index===0?limits[id][0]:index===1?standard[id]:limits[id][1];
+  }
+ });
+}
+</script></body></html>
